@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "author": "PGTechLabs",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -144.18,
+      "left": -72.23,
+      "attrs": { "builder": "esp-idf" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led1",
+      "top": -135.2,
+      "left": 164.6,
+      "rotate": 270,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r3",
+      "top": -178.45,
+      "left": -57.6,
+      "attrs": { "value": "10000" }
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led2",
+      "top": -22.8,
+      "left": 157.4,
+      "rotate": 270,
+      "attrs": { "color": "green" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -72.85,
+      "left": 76.8,
+      "attrs": { "value": "10000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "r3:1", "esp:3V3.1", "red", [ "h-9.6", "v57.6" ] ],
+    [ "led1:A", "r3:2", "red", [ "h16.8", "v-54.8" ] ],
+    [ "led1:C", "esp:2", "black", [ "h16.8", "v31.2" ] ],
+    [ "led2:C", "esp:GND.4", "black", [ "h16.8", "v88.8" ] ],
+    [ "r1:1", "esp:42", "red", [ "v0" ] ],
+    [ "led2:A", "r1:2", "red", [ "h26.4", "v-64.4" ] ]
+  ],
+  "dependencies": {}
+}
